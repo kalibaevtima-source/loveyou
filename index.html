@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Продукция — Каз-Диа-Тест</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Каз-Диа-Тест</div>
+      <nav class="nav">
+        <a href="#catalog">Продукция</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="catalog">
+    <section class="hero">
+      <h1>Вся продукция</h1>
+      <p>Диагностические наборы реагентов производства ТОО «Каз-Диа-Тест» (Республика Казахстан, г. Алматы).</p>
+    </section>
+
+    <div class="filters" id="category-filters">
+      <button class="filter-btn active" data-category="all">Все продукты</button>
+      <button class="filter-btn" data-category="ПЦР">ПЦР</button>
+      <button class="filter-btn" data-category="Комплект №1">Комплект №1</button>
+      <button class="filter-btn" data-category="Комплект №2">Комплект №2</button>
+    </div>
+
+    <section class="grid" id="products-grid"></section>
+  </main>
+
+  <div class="modal" id="product-modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-close-bg"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Закрыть">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-inner">
+      <p>ТОО «Каз-Диа-Тест» • г. Алматы, р. Алатауский, мкр. Алгабас, ул. 7, д. 142/69</p>
+      <p>Тел./факс: 8 (727) 388-44-75 • info@kazdiatest.com, info@kazdiatest.kz</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
