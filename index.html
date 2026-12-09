@@ -3,51 +3,873 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Продукция — Каз-Диа-Тест</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>ПЦР-диагностика — Каз-Диа-Тест</title>
+  <style>
+    :root {
+      --bg: #f1f6fa;
+      --card: #ffffff;
+      --ink: #0b192c;
+      --muted: #55657d;
+      --navy: #0a2540;
+      --navy-2: #123b63;
+      --teal: #0e9f93;
+      --teal-dark: #09766d;
+      --teal-bg: #e4f7f5;
+      --blue: #1665d8;
+      --blue-bg: #e7f0fd;
+      --line: #dfe8f0;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(10, 37, 64, 0.06);
+      --shadow-lg: 0 22px 48px rgba(10, 37, 64, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 37, 64, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #18b6a8, #2575fc);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px rgba(24, 182, 168, 0.35);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      color: #9fb3c8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #d9e4ef;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #38e2d2;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin-top: 24px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(37, 117, 252, 0.25), transparent 50%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 40px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #7ef6ea;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      color: #cbd9e8;
+      font-size: 1rem;
+      max-width: 620px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #5cf2e3;
+      line-height: 1.15;
+    }
+
+    .metric-txt {
+      font-size: 0.78rem;
+      color: #b8cadc;
+      margin-top: 4px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      margin: 26px 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: #f7fafe;
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab:hover {
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(14, 159, 147, 0.25);
+    }
+
+    .search-wrap {
+      flex: 0 1 330px;
+      min-width: 240px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f7fafe;
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    /* Cards Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      padding-bottom: 64px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: #c2d6ea;
+    }
+
+    .stage {
+      height: 224px;
+      background:
+        radial-gradient(circle at 50% 45%, #e6f4fc 0%, #f6fafe 75%);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .stage img,
+    .stage svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal-dark);
+    }
+
+    .tag.blue {
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .product-title {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      gap: 12px;
+    }
+
+    .status {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-open {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-open:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    /* Modal */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      padding: 18px;
+    }
+
+    .overlay.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.62);
+      backdrop-filter: blur(4px);
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 2;
+      background: var(--card);
+      border-radius: 24px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-close {
+      float: right;
+      border: none;
+      background: #f1f5f9;
+      color: var(--ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .sheet-block {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sheet-block h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--navy-2);
+    }
+
+    .sheet-block ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .sheet-block li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #c7d5e3;
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    footer strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">Каз-Диа-Тест</div>
-      <nav class="nav">
-        <a href="#catalog">Продукция</a>
+  <header>
+    <div class="wrap nav-row">
+      <a class="brand" href="#">
+        <div class="brand-badge">КДТ</div>
+        <div>
+          <strong>Каз-Диа-Тест</strong>
+          <span>Диагностические наборы in vitro</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog">Каталог ПЦР</a>
         <a href="#contacts">Контакты</a>
       </nav>
     </div>
   </header>
 
-  <main class="container" id="catalog">
-    <section class="hero">
-      <h1>Вся продукция</h1>
-      <p>Диагностические наборы реагентов производства ТОО «Каз-Диа-Тест» (Республика Казахстан, г. Алматы).</p>
+  <main class="wrap" id="catalog">
+    <section class="hero-banner">
+      <div>
+        <div class="hero-tag">ТОО «Каз-Диа-Тест» • ПЦР в реальном времени</div>
+        <h1>Наборы реагентов для молекулярной диагностики</h1>
+        <p>
+          Наборы реагентов для выявления ДНК возбудителей инфекций в биологическом материале человека
+          методом полимеразной цепной реакции (ПЦР) в режиме реального времени.
+        </p>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val" id="count-label">8</div>
+          <div class="metric-txt">Позиций в каталоге</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">-18…-25°C</div>
+          <div class="metric-txt">Хранение набора</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">+2…+8°C</div>
+          <div class="metric-txt">Доставка до 5 суток</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">12 мес.</div>
+          <div class="metric-txt">Срок годности</div>
+        </div>
+      </div>
     </section>
 
-    <div class="filters" id="category-filters">
-      <button class="filter-btn active" data-category="all">Все продукты</button>
-      <button class="filter-btn" data-category="ПЦР">ПЦР</button>
-      <button class="filter-btn" data-category="Комплект №1">Комплект №1</button>
-      <button class="filter-btn" data-category="Комплект №2">Комплект №2</button>
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-kit="all">Все наборы</button>
+        <button class="tab" data-kit="Комплект №1">Комплект №1 (One-touch Mix)</button>
+        <button class="tab" data-kit="Комплект №2">Комплект №2 (Classical Mix)</button>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Поиск по названию или инфекции..." />
+      </div>
     </div>
 
-    <section class="grid" id="products-grid"></section>
+    <section class="catalog-grid" id="grid"></section>
   </main>
 
-  <div class="modal" id="product-modal" aria-hidden="true">
-    <div class="modal-backdrop" id="modal-close-bg"></div>
-    <div class="modal-card">
-      <button class="modal-close" id="modal-close-btn" aria-label="Закрыть">×</button>
-      <div id="modal-body"></div>
-    </div>
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="backdrop" id="backdrop"></div>
+    <div class="sheet" id="sheet"></div>
   </div>
 
-  <footer class="site-footer" id="contacts">
-    <div class="container footer-inner">
-      <p>ТОО «Каз-Диа-Тест» • г. Алматы, р. Алатауский, мкр. Алгабас, ул. 7, д. 142/69</p>
-      <p>Тел./факс: 8 (727) 388-44-75 • info@kazdiatest.com, info@kazdiatest.kz</p>
+  <footer id="contacts">
+    <div class="wrap footer-row">
+      <div>
+        <strong>ТОО «Каз-Диа-Тест»</strong>
+        <div>Республика Казахстан, г. Алматы, р. Алатауский, мкр. Алгабас, ул. 7, д. 142/69</div>
+      </div>
+      <div>
+        <strong>Контакты</strong>
+        <div>Тел./факс: 8 (727) 388-44-75 • info@kazdiatest.com, info@kazdiatest.kz</div>
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    // Чтобы подставить готовое фото коробки, укажите путь в поле image (например: "img/cmv-1.jpg")
+    const PRODUCTS = [
+      {
+        id: "cmv-1",
+        image: "",
+        boxName: "ЦМВ-КДТ-ПЦР",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №1",
+        kkTitle: "«ЦМВ-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«ЦМВ-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы цитомегаловирус ДНҚ-сын анықтауға арналған жинақ (№1 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК цитомегаловируса в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №1, Только для диагностики in vitro).",
+        kkComposition: [
+          "One-touch Mix — 100 пробирка бойынша 15 мкл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "One-touch Mix — 100 пробирок по 15 мкл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      },
+      {
+        id: "cmv-2",
+        image: "",
+        boxName: "ЦМВ-КДТ-ПЦР",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №2",
+        kkTitle: "«ЦМВ-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«ЦМВ-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы цитомегаловирус ДНҚ-сын анықтауға арналған жинақ (№2 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК цитомегаловируса в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №2, Только для диагностики in vitro).",
+        kkComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      },
+      {
+        id: "candida-1",
+        image: "",
+        boxName: "CANDIDA ALBICANS",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №1",
+        kkTitle: "«CANDIDA ALBICANS-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«CANDIDA ALBICANS-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Candida albicans ДНҚ-сын анықтауға арналған жинақ (№1 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК Candida albicans в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №1, Только для диагностики in vitro).",
+        kkComposition: [
+          "One-touch Mix — 100 пробирка бойынша 15 мкл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "One-touch Mix — 100 пробирок по 15 мкл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      },
+      {
+        id: "chlamydia-2",
+        image: "",
+        boxName: "CHLAMYDIA TRACHOMATIS",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №2",
+        kkTitle: "«CHLAMYDIA TRACHOMATIS-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«CHLAMYDIA TRACHOMATIS-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Chlamydia trachomatis ДНҚ-сын анықтауға арналған жинақ (№2 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК Chlamydia trachomatis в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №2, Только для диагностики in vitro).",
+        kkComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      },
+      {
+        id: "mycoplasma-2",
+        image: "",
+        boxName: "MYCOPLASMA HOMINIS",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №2",
+        kkTitle: "«MYCOPLASMA HOMINIS-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«MYCOPLASMA HOMINIS-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Mycoplasma hominis ДНҚ-сын анықтауға арналған жинақ (№2 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК Mycoplasma hominis в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №2, Только для диагностики in vitro).",
+        kkComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл"
+        ],
+        ruComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл"
+        ]
+      },
+      {
+        id: "neisseria-1",
+        image: "",
+        boxName: "NEISSERIA GONORRHOEAE",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №1",
+        kkTitle: "«NEISSERIA GONORRHOEAE-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«NEISSERIA GONORRHOEAE-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Neisseria gonorrhoeae ДНҚ-сын анықтауға арналған жинақ (100 зерттеуге есептелген).",
+        ruDesc: "Для качественного выявления ДНК Neisseria gonorrhoeae в биологических образцах человека методом ПЦР в реальном времени (набор рассчитан на 100 исследований, включая контрольные образцы).",
+        kkComposition: [
+          "One-touch Mix — 100 пробирка бойынша 15 мкл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "One-touch Mix — 100 пробирок по 15 мкл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      },
+      {
+        id: "trichomonas-2",
+        image: "",
+        boxName: "TRICHOMONAS VAGINALIS",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №2",
+        kkTitle: "«TRICHOMONAS VAGINALIS-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«TRICHOMONAS VAGINALIS-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Trichomonas vaginalis ДНҚ-сын анықтауға арналған жинақ (№2 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК Trichomonas vaginalis в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №2, Только для диагностики in vitro).",
+        kkComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл"
+        ],
+        ruComposition: [
+          "Classical Mix — 1 пробирка, 1,6 мл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл"
+        ]
+      },
+      {
+        id: "ureaplasma-1",
+        image: "",
+        boxName: "UREAPLASMA PARVUM",
+        badge: "ПЦР • REAL-TIME",
+        kit: "Комплект №1",
+        kkTitle: "«UREAPLASMA PARVUM-КДТ-ПТР» реагенттер жинағы",
+        ruTitle: "«UREAPLASMA PARVUM-КДТ-ПЦР» набор реагентов",
+        kkDesc: "Нақты уақыт режимінде полимеразалы тізбекті реакция (ПТР) әдісімен адамның биологиялық материалындағы Ureaplasma parvum ДНҚ-сын анықтауға арналған жинақ (№1 Жиынтық, Тек in vitro диагностикалау үшін).",
+        ruDesc: "Для выявления ДНК Ureaplasma parvum в биологическом материале человека методом полимеразной цепной реакции (ПЦР) в режиме реального времени (Комплект №1, Только для диагностики in vitro).",
+        kkComposition: [
+          "One-touch Mix — 100 пробирка бойынша 15 мкл",
+          "Оң бақылау үлгісі (ОБУ) — 1 пробирка, 150 мкл",
+          "Теріс бақылау үлгісі (ТБУ) — 1 пробирка, 150 мкл",
+          "Қолдану жөніндегі нұсқаулық — 1 дана."
+        ],
+        ruComposition: [
+          "One-touch Mix — 100 пробирок по 15 мкл",
+          "Положительный контрольный образец (ПКО) — 1 пробирка, 150 мкл",
+          "Отрицательный контрольный образец (ОКО) — 1 пробирка, 150 мкл",
+          "Инструкция по применению — 1 шт."
+        ]
+      }
+    ];
+
+    let activeKit = "all";
+    let queryText = "";
+
+    const grid = document.getElementById("grid");
+    const overlay = document.getElementById("overlay");
+    const sheet = document.getElementById("sheet");
+
+    function boxSvg(item) {
+      return `
+        <svg viewBox="0 0 340 200" width="310" height="182" role="img" aria-label="${item.ruTitle}">
+          <defs>
+            <linearGradient id="front-${item.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7fcff" />
+              <stop offset="100%" stop-color="#c9e6f7" />
+            </linearGradient>
+            <linearGradient id="left-${item.id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#96c7e6" />
+              <stop offset="100%" stop-color="#75add1" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="180" cy="176" rx="116" ry="13" fill="rgba(10,37,64,0.14)" />
+          <polygon points="46,48 88,28 88,144 46,166" fill="url(#left-${item.id})" stroke="#5990b5" stroke-width="1.3" />
+          <polygon points="88,28 292,28 292,144 88,144" fill="url(#front-${item.id})" stroke="#5990b5" stroke-width="1.3" />
+          <rect x="94" y="34" width="192" height="9" rx="4" fill="#0e9f93" />
+          <rect x="94" y="130" width="192" height="8" rx="4" fill="#0e9f93" />
+          <text x="278" y="61" text-anchor="end" font-family="sans-serif" font-size="12" font-weight="800" fill="#0a2540">Каз-Диа-Тест</text>
+          <text x="98" y="84" font-family="sans-serif" font-size="11" font-weight="800" fill="#0b192c">${item.boxName}</text>
+          <text x="98" y="101" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#09766d">${item.kit}</text>
+          <text x="98" y="117" font-family="sans-serif" font-size="8.5" fill="#475569">ПЦР в реальном времени • in vitro</text>
+        </svg>
+      `;
+    }
+
+    function visualHtml(item) {
+      if (item.image) {
+        return `<img src="${item.image}" alt="${item.ruTitle}" />`;
+      }
+      return boxSvg(item);
+    }
+
+    function render() {
+      const q = queryText.trim().toLowerCase();
+      const list = PRODUCTS.filter((p) => {
+        const kitOk = activeKit === "all" || p.kit === activeKit;
+        const text = `${p.ruTitle} ${p.kkTitle} ${p.ruDesc} ${p.kkDesc} ${p.kit}`.toLowerCase();
+        const searchOk = !q || text.includes(q);
+        return kitOk && searchOk;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center;color:var(--muted)">Ничего не найдено. Измените запрос или фильтр.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => `
+        <article class="product-card">
+          <div class="stage">${visualHtml(p)}</div>
+          <div class="card-content">
+            <div>
+              <div class="tags">
+                <span class="tag">${p.badge}</span>
+                <span class="tag blue">${p.kit}</span>
+              </div>
+              <h2 class="product-title">${p.ruTitle}</h2>
+              <p class="product-desc">${p.ruDesc}</p>
+            </div>
+            <div class="card-bottom">
+              <span class="status">По запросу</span>
+              <button class="btn-open" onclick="openSheet('${p.id}')">Подробнее</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openSheet(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+
+      sheet.innerHTML = `
+        <button class="btn-close" id="close-sheet" aria-label="Закрыть">×</button>
+        <div style="text-align:center;padding:8px 0 12px">${visualHtml(p)}</div>
+        <div class="tags">
+          <span class="tag">${p.badge}</span>
+          <span class="tag blue">${p.kit}</span>
+        </div>
+        <h2 style="margin:6px 0 4px">${p.ruTitle}</h2>
+        <div style="color:var(--muted);font-weight:700;margin-bottom:12px">${p.kkTitle}</div>
+        <p style="margin:0 0 8px">${p.ruDesc}</p>
+        <p style="margin:0;color:var(--muted)">${p.kkDesc}</p>
+
+        <div class="sheet-block">
+          <h3>Состав набора</h3>
+          <ul>${p.ruComposition.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+
+        <div class="sheet-block">
+          <h3>Құрамы</h3>
+          <ul>${p.kkComposition.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </div>
+
+        <div class="sheet-block">
+          <h3>Хранение, доставка и срок годности</h3>
+          <p style="margin:0;color:var(--muted)">
+            Хранение при температуре от -18°C до -25°C в течение всего срока годности (12 месяцев).
+            Транспортировка при температуре от +2°C до +8°C не более 5 суток. Производитель: ТОО «Каз-Диа-Тест», г. Алматы.
+          </p>
+        </div>
+      `;
+
+      document.getElementById("close-sheet").addEventListener("click", closeSheet);
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSheet() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeKit = btn.dataset.kit;
+        render();
+      });
+    });
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      queryText = e.target.value;
+      render();
+    });
+
+    document.getElementById("backdrop").addEventListener("click", closeSheet);
+    document.getElementById("count-label").textContent = PRODUCTS.length;
+
+    render();
+  </script>
 </body>
 </html>
